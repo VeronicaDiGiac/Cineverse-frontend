@@ -5,8 +5,7 @@ import { RouterOutlet } from '@angular/router';
   selector: 'app-root',
   imports: [RouterOutlet],
   template: `
-    <div class="max-w-screen-xl">
-      <h1 class="text-8xl uppercase font-bold">NAVBAR</h1>
+    <div class="w-full">
       <router-outlet></router-outlet>
       <h1 class="text-8xl uppercase font-bold">FOOTER</h1>
     </div>
