@@ -96,14 +96,14 @@ import { NavbarComponent } from '../navbar/navbar.component';
         </div>
       </div>
     </div>
+    <div>{{ reviews | json }}</div>
   `,
   styles: `
 .bg-hero {
-    background-image: url('/assets/homepage-hero-img.jpg');
-  background-size: cover;
+    background-image: url('/assets/logo-homepage.png');
+    background-size: cover;
     background-position: center;
     width: 100%;
-
   }`,
 })
 export class HomepageComponent implements OnInit {

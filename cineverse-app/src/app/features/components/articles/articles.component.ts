@@ -255,11 +255,11 @@ export class ArticlesComponent implements OnInit {
 
   applyActorFilter(): void {
     if (!this.actorFilter) return;
-
     this.articlesService
       .getArticlesByActor(this.actorFilter)
-      .subscribe((data: any) => {
-        this.articles = data.docs;
+      .subscribe((data: any[]) => {
+        console.log('Risposta completa dal backend:', data);
+        this.articles = data;
       });
   }
 
@@ -275,7 +275,6 @@ export class ArticlesComponent implements OnInit {
 
   applyGenreFilter(): void {
     if (!this.genreFilter) return;
-
     this.articlesService
       .getArticlesByGenre(this.genreFilter)
       .subscribe((data: any) => {
@@ -289,10 +288,14 @@ export class ArticlesComponent implements OnInit {
     this.articlesService
       .getArticlesByType(this.typeFilter)
       .subscribe((data: any) => {
-        this.articles = data;
+        console.log('Risposta TYPE:', data);
+        this.articles = Array.isArray(data)
+          ? data
+          : data.docs || data.mostRead || [];
       });
   }
 
+  // TODO: da tipizzare
   getTopArticles(limit: number = 5): void {
     this.articlesService.getTopArticles(limit).subscribe((data: any) => {
       this.articles = data.mostRead;
